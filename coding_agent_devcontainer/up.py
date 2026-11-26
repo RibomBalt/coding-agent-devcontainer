@@ -68,6 +68,13 @@ def parse_workspace_mount_target(value: str) -> str:
     return target
 
 
+def _workspace_hostname(workspace_path: str | Path) -> str:
+    """Build a Docker-compatible hostname from the workspace directory name."""
+    project_name = re.sub(r"[^a-z0-9-]+", "-", Path(workspace_path).name.lower()).strip("-")
+    project_name = project_name[:55].rstrip("-") or "project"
+    return f"agentdev-{project_name}"
+
+
 def allocate_ports(
     start_port: int,
     count: int = 2,
@@ -371,7 +378,10 @@ def workspace_up(
     # rather than merging it with --config. Keep the complete project config
     # in the temporary file so required fields such as `image` remain present.
     override: dict[str, object] = dict(config_data)
-    override["runArgs"] = run_args
+    override["runArgs"] = [
+        *run_args,
+        f"--hostname={_workspace_hostname(workspace_path)}",
+    ]
     if add_ports:
         override["appPort"] = [*app_ports, *add_ports]
     if workspace_mount_target:

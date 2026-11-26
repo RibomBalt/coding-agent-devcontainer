@@ -292,4 +292,5 @@ def test_workspace_up_injects_label_and_preserves_run_args(monkeypatch, tmp_path
     assert captured["override"]["runArgs"] == [
         "--cap-add=SYS_PTRACE",
         f"--label={MANAGED_CONTAINER_LABEL}=true",
+        f"--hostname=agentdev-{tmp_path.name.lower()}",
     ]

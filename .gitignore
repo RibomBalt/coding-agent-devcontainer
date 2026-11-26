@@ -22,3 +22,4 @@ output/
 
 # Git worktrees
 .worktrees/
+.superpowers/

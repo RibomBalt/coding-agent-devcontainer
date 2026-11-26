@@ -201,7 +201,10 @@ def test_workspace_up_overrides_workspace_mount_target(monkeypatch, tmp_path: Pa
     assert captured["override"] == {
         "image": "example/devcontainer:latest",
         "appPort": [],
-        "runArgs": ["--label=io.github.ribombalt.coding-agent-devcontainer.managed=true"],
+        "runArgs": [
+            "--label=io.github.ribombalt.coding-agent-devcontainer.managed=true",
+            f"--hostname=agentdev-{tmp_path.name.lower()}",
+        ],
         "workspaceMount": (
             "source=${localWorkspaceFolder},target=/workspace/custom-project,"
             "type=bind,consistency=delegated"
