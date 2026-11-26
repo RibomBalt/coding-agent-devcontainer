@@ -1,0 +1,3 @@
+[submodule "vendor/lark-coding-agent-bridge"]
+	path = vendor/lark-coding-agent-bridge
+	url = git@github.com:RibomBalt/lark-coding-agent-bridge.git

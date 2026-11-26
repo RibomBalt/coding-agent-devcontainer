@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from .constants import BASE_IMAGE, MANAGED_CONTAINER_LABEL
@@ -80,6 +81,20 @@ _POST_CREATE_COMMAND = (
     "fi"
 )
 
+_LARK_CHANNEL_VOLUME_PREFIX = "lark-channel-"
+_LARK_CHANNEL_VOLUME_MAX_LENGTH = 255
+
+
+def _lark_channel_volume_source(workspace_basename: str) -> str:
+    slug = re.sub(r"[^a-z0-9-]+", "-", workspace_basename.lower()).strip("-")
+    if not slug:
+        slug = "workspace"
+    max_slug_length = _LARK_CHANNEL_VOLUME_MAX_LENGTH - len(
+        _LARK_CHANNEL_VOLUME_PREFIX
+    )
+    slug = slug[:max_slug_length].rstrip("-") or "workspace"
+    return f"{_LARK_CHANNEL_VOLUME_PREFIX}{slug}"
+
 
 def _port_mappings(selected: list[str]):
     mappings = list(BASE_PORTS)
@@ -152,6 +167,12 @@ def render_devcontainer(
     project_basename = project_path.name or "workspace"
     workspace_folder = f"/workspace/{project_basename}"
     workspace_mount = workspace_mount_spec(workspace_folder)
+    mounts = list(_MOUNTS)
+    if "lark-channel" in selected:
+        volume_source = _lark_channel_volume_source(project_basename)
+        mounts.append(
+            f"source={volume_source},target=/home/node/.lark-channel,type=volume"
+        )
 
     return {
         "name": "OpenCode Sandbox",
@@ -161,7 +182,7 @@ def render_devcontainer(
         "customizations": _CUSTOMIZATIONS,
         "appPort": [mapping.render() for mapping in _port_mappings(selected)],
         "remoteUser": "node",
-        "mounts": _MOUNTS,
+        "mounts": mounts,
         "containerEnv": container_env,
         "remoteEnv": _remote_env(selected),
         "workspaceMount": workspace_mount,

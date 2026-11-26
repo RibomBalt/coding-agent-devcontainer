@@ -3,14 +3,21 @@
 set -euo pipefail
 
 WSL_CLASH_PROXY="http://host.docker.internal:7890"
-DIR="$(dirname "$0")"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(git -C "$DIR" rev-parse --show-toplevel)"
 IMAGE=${IMAGE:-"opencode-sandbox-ribom:latest"}
 SOURCE_HASH_LABEL="devcontainer.base-source-hash"
 
+SOURCE_HASH=$(
+    git -C "$ROOT" ls-files image/ |
+        sort |
+        (cd "$ROOT" && xargs sha256sum) |
+        sha256sum |
+        cut -d' ' -f1
+)
+
 pushd "$DIR"
 trap 'popd' EXIT
-
-SOURCE_HASH=$(git -C "$(git rev-parse --show-toplevel)" ls-files image/ | sort | xargs sha256sum | sha256sum | cut -d' ' -f1)
 
 docker build -f Dockerfile-base -t "$IMAGE" \
     --label "${SOURCE_HASH_LABEL}=${SOURCE_HASH}" \

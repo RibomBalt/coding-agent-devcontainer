@@ -15,6 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Stage Lark Channel bridge source
+        run: ./scripts/stage-lark-channel-feature.sh
 
       - name: Publish Features
         uses: devcontainers/action@v1

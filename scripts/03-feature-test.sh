@@ -13,4 +13,8 @@ if [ ! -f "${ROOT}/src/${FEATURE}/devcontainer-feature.json" ]; then
     exit 1
 fi
 
+if [ "${FEATURE}" = "lark-channel" ]; then
+    "${ROOT}/scripts/stage-lark-channel-feature.sh"
+fi
+
 exec devcontainer features test -p "${ROOT}" -i "${IMAGE}" -u node -f "${FEATURE}"

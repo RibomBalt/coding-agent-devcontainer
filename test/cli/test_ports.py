@@ -203,7 +203,7 @@ def test_workspace_up_overrides_workspace_mount_target(monkeypatch, tmp_path: Pa
         "appPort": [],
         "runArgs": [
             "--label=io.github.ribombalt.coding-agent-devcontainer.managed=true",
-            f"--hostname=agentdev-{tmp_path.name.lower()}",
+            f"--hostname=agentdev-{tmp_path.name.lower().replace('_', '-')}",
         ],
         "workspaceMount": (
             "source=${localWorkspaceFolder},target=/workspace/custom-project,"
