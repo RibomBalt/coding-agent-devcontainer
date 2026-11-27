@@ -24,7 +24,8 @@ def test_pi_feature_declares_persistent_home_directory_and_install_command() -> 
         }
     ]
     assert metadata["postCreateCommand"] == (
-        "export PATH=/usr/local/share/pnpm-global/bin:/usr/local/share/npm-global/bin:$PATH "
+        'export PNPM_CONFIG_GLOBAL_BIN_DIR="${PNPM_HOME}/bin" '
+        '&& export PATH="${PNPM_HOME}/bin:/usr/local/share/npm-global/bin:$PATH" '
         "&& pnpm add -g --ignore-scripts @earendil-works/pi-coding-agent"
     )
     assert "postStartCommand" not in metadata

@@ -98,6 +98,7 @@ ENV VISUAL=vim
 # Global npm/pnpm directories
 ENV NPM_CONFIG_PREFIX=/usr/local/share/npm-global
 ENV PNPM_HOME=/usr/local/share/pnpm-global
+ENV PNPM_CONFIG_GLOBAL_BIN_DIR=$PNPM_HOME/bin
 ENV PATH=$PNPM_HOME/bin:$NPM_CONFIG_PREFIX/bin:$PATH
 
 # Use NPM registry in China and install pnpm

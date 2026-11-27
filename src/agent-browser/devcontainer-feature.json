@@ -1,6 +1,6 @@
 {
     "id": "agent-browser",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Agent Browser",
     "description": "Installs agent-browser and Chrome for Testing.",
     "options": {

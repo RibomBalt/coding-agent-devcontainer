@@ -1,6 +1,6 @@
 {
     "id": "pi",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Pi Coding Agent",
     "description": "Installs the Pi coding agent.",
     "mounts": [
@@ -10,6 +10,6 @@
             "type": "volume"
         }
     ],
-    "postCreateCommand": "export PATH=/usr/local/share/pnpm-global/bin:/usr/local/share/npm-global/bin:$PATH && pnpm add -g --ignore-scripts @earendil-works/pi-coding-agent",
+    "postCreateCommand": "export PNPM_CONFIG_GLOBAL_BIN_DIR=\"${PNPM_HOME}/bin\" && export PATH=\"${PNPM_HOME}/bin:/usr/local/share/npm-global/bin:$PATH\" && pnpm add -g --ignore-scripts @earendil-works/pi-coding-agent",
     "installsAfter": []
 }
