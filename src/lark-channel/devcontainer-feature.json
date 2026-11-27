@@ -1,6 +1,6 @@
 {
     "id": "lark-channel",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "name": "Lark Channel Bridge",
     "description": "Builds and globally installs the Lark Channel Bridge CLI from the pinned fork.",
     "postCreateCommand": "/usr/local/bin/install-lark-channel-bridge.sh",

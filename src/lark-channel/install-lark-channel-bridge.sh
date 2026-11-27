@@ -2,6 +2,8 @@
 set -euo pipefail
 
 export PNPM_HOME="${PNPM_HOME:-/usr/local/share/pnpm-global}"
+# Correct persisted pnpm settings that still point global binaries at PNPM_HOME.
+export PNPM_CONFIG_GLOBAL_BIN_DIR="${PNPM_HOME}/bin"
 export PATH="${PNPM_HOME}/bin:${PATH}"
 
 SOURCE_DIR="/usr/local/share/lark-channel-bridge/source"
@@ -16,6 +18,7 @@ if [ ! -f "${SOURCE_DIR}/package.json" ] || [ ! -f "${SOURCE_DIR}/pnpm-lock.yaml
     exit 1
 fi
 
+pnpm config set global-bin-dir "${PNPM_HOME}/bin"
 mkdir -p "${HOME}/.lark-channel"
 cd "${SOURCE_DIR}"
 pnpm install --frozen-lockfile
